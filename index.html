@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Fillin' Station | Kenton, OH</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F7F0E3;
+    --warm-white: #FDFAF4;
+    --brown: #3B1F0E;
+    --rust: #B84A1A;
+    --gold: #C9952A;
+    --dark-rust: #8A3512;
+    --tan: #D4B896;
+    --light-tan: #EDE0CC;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--brown);
+    font-family: 'Lora', serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--brown);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--tan);
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--brown);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 2rem 4rem;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(80px, 20vw, 220px);
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    white-space: nowrap;
+    pointer-events: none;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-inner {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 6px 18px;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--warm-white);
+    margin-bottom: 0.3em;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--tan);
+    margin: 1.5rem 0 2.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--rust);
+    color: var(--warm-white);
+    text-decoration: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    transition: background 0.2s, transform 0.15s;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+  .hero-cta:hover { background: var(--dark-rust); transform: translateY(-2px); }
+
+  .hero-divider {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: var(--cream);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  /* TAGLINE STRIP */
+  .tagline-strip {
+    background: var(--rust);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .tagline-inner {
+    display: inline-flex;
+    animation: scroll 20s linear infinite;
+    gap: 0;
+  }
+  .tagline-item {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-white);
+    padding: 0 3rem;
+  }
+  .tagline-dot {
+    color: var(--gold);
+    font-size: 1rem;
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--brown);
+    margin-bottom: 1.5rem;
+  }
+  .about-text h2 span { color: var(--rust); font-style: italic; }
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #5C3A22;
+    margin-bottom: 1rem;
+  }
+
+  .about-card-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .about-stat {
+    background: var(--brown);
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .about-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 80px;
+  }
+  .about-stat-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tan);
+  }
+
+  /* MENU SECTION */
+  .menu-section {
+    background: var(--brown);
+    padding: 6rem 2rem;
+    position: relative;
+  }
+  .menu-section::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: 0; right: 0;
+    height: 80px;
+    background: var(--brown);
+    clip-path: ellipse(55% 100% at 50% 0%);
+  }
+  .section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+  .section-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--warm-white);
+  }
+
+  .menu-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .menu-category {
+    padding: 2rem 2.5rem;
+    border: 1px solid rgba(201,149,42,0.2);
+  }
+  .menu-category h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(201,149,42,0.3);
+  }
+  .menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed rgba(212,184,150,0.15);
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item-name {
+    font-family: 'Lora', serif;
+    font-size: 0.9rem;
+    color: var(--light-tan);
+  }
+  .menu-item-price {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--gold);
+  }
+
+  /* HOURS */
+  .hours-section {
+    padding: 6rem 2rem;
+    background: var(--light-tan);
+  }
+  .hours-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .hours-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--brown);
+    margin-bottom: 1.5rem;
+  }
+  .hours-text p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #5C3A22;
+    margin-bottom: 1rem;
+  }
+  .hours-table { width: 100%; }
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid rgba(59,31,14,0.15);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-day { font-weight: 500; color: var(--brown); }
+  .hours-time { color: var(--rust); }
+  .hours-closed { color: #999; }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--brown);
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+  .contact-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--warm-white);
+    margin-bottom: 0.75rem;
+  }
+  .contact-section p {
+    font-size: 0.95rem;
+    color: var(--tan);
+    margin-bottom: 2.5rem;
+    font-style: italic;
+  }
+  .contact-details {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .contact-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .contact-value {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    color: var(--warm-white);
+  }
+
+  /* DEMO BANNER */
+  .demo-banner {
+    background: var(--rust);
+    padding: 1rem 2rem;
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--warm-white);
+  }
+  .demo-banner strong { color: var(--gold); }
+
+  /* FOOTER */
+  footer {
+    background: #1E0D04;
+    padding: 2rem;
+    text-align: center;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    color: rgba(212,184,150,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 700px) {
+    .about { grid-template-columns: 1fr; gap: 3rem; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .hours-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">
+  ⚠️ This is a <strong>demo website</strong> created by Brian Hupp Web Design &nbsp;|&nbsp; <strong>(330) 495-5264</strong> &nbsp;|&nbsp; Ready to make this yours?
+</div>
+
+<nav>
+  <a class="nav-logo" href="#">The Fillin' Station</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">DINER</div>
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Kenton, Ohio &nbsp;·&nbsp; Est. Family Owned</span>
+    <h1>Home Cooked<br><em>Just Like It</em><br>Should Be</h1>
+    <p class="hero-sub">Breakfast, lunch & late night — made with love, served with a smile</p>
+    <a class="hero-cta" href="#menu">See Our Menu</a>
+  </div>
+  <div class="hero-divider"></div>
+</section>
+
+<!-- TAGLINE STRIP -->
+<div class="tagline-strip">
+  <div class="tagline-inner">
+    <span class="tagline-item">Biscuits & Gravy <span class="tagline-dot">✦</span></span>
+    <span class="tagline-item">Breakfast Specials <span class="tagline-dot">✦</span></span>
+    <span class="tagline-item">Homemade Daily <span class="tagline-dot">✦</span></span>
+    <span class="tagline-item">Dine In · Carry Out <span class="tagline-dot">✦</span></span>
+    <span class="tagline-item">Kenton's Favorite <span class="tagline-dot">✦</span></span>
+    <span class="tagline-item">Biscuits & Gravy <span class="tagline-dot">✦</span></span>
+    <span class="tagline-item">Breakfast Specials <span class="tagline-dot">✦</span></span>
+    <span class="tagline-item">Homemade Daily <span class="tagline-dot">✦</span></span>
+    <span class="tagline-item">Dine In · Carry Out <span class="tagline-dot">✦</span></span>
+    <span class="tagline-item">Kenton's Favorite <span class="tagline-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text reveal">
+    <h2>A <span>local staple</span> for a reason</h2>
+    <p>The Fillin' Station is Kenton's go-to for honest, home-cooked food. From early morning breakfasts to late-night comfort plates, we cook everything the way it's supposed to taste — like somebody's grandma made it.</p>
+    <p>Family owned and proud of it. Stop in, pull up a stool, and let us take care of you.</p>
+  </div>
+  <div class="about-card-wrap reveal">
+    <div class="about-stat">
+      <div class="about-stat-num">130</div>
+      <div class="about-stat-label">S Main Street<br>Downtown Kenton</div>
+    </div>
+    <div class="about-stat">
+      <div class="about-stat-num">207</div>
+      <div class="about-stat-label">5-Star Google<br>Reviews</div>
+    </div>
+    <div class="about-stat">
+      <div class="about-stat-num">4.6★</div>
+      <div class="about-stat-label">Rated by your<br>neighbors</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-header reveal">
+    <p class="section-eyebrow">Made Fresh Daily</p>
+    <h2>What We're Serving</h2>
+  </div>
+  <div class="menu-grid reveal">
+    <div class="menu-category">
+      <h3>Breakfast</h3>
+      <div class="menu-item"><span class="menu-item-name">Breakfast Special (2 eggs, meat, potatoes, toast)</span><span class="menu-item-price">Market</span></div>
+      <div class="menu-item"><span class="menu-item-name">Biscuits & Sausage Gravy</span><span class="menu-item-price">$7</span></div>
+      <div class="menu-item"><span class="menu-item-name">Breakfast Sandwich (2 eggs, cheese, meat)</span><span class="menu-item-price">$8.95</span></div>
+      <div class="menu-item"><span class="menu-item-name">3-Egg Omelet (sausage, bacon, or ham)</span><span class="menu-item-price">$10.55</span></div>
+      <div class="menu-item"><span class="menu-item-name">2 Eggs & Toast</span><span class="menu-item-price">$6.25</span></div>
+      <div class="menu-item"><span class="menu-item-name">Pancakes & French Toast</span><span class="menu-item-price">Ask Us</span></div>
+    </div>
+    <div class="menu-category">
+      <h3>Burgers & Sandwiches</h3>
+      <div class="menu-item"><span class="menu-item-name">Classic Cheeseburger</span><span class="menu-item-price">Ask Us</span></div>
+      <div class="menu-item"><span class="menu-item-name">Club Sandwich</span><span class="menu-item-price">Ask Us</span></div>
+      <div class="menu-item"><span class="menu-item-name">BLT</span><span class="menu-item-price">Ask Us</span></div>
+      <div class="menu-item"><span class="menu-item-name">Grilled Cheese</span><span class="menu-item-price">Ask Us</span></div>
+    </div>
+    <div class="menu-category">
+      <h3>Drinks</h3>
+      <div class="menu-item"><span class="menu-item-name">Fresh Brewed Coffee</span><span class="menu-item-price">$2</span></div>
+      <div class="menu-item"><span class="menu-item-name">Hot Cocoa</span><span class="menu-item-price">$2.50</span></div>
+      <div class="menu-item"><span class="menu-item-name">Juice</span><span class="menu-item-price">$2</span></div>
+      <div class="menu-item"><span class="menu-item-name">Soft Drinks</span><span class="menu-item-price">$2</span></div>
+    </div>
+    <div class="menu-category">
+      <h3>Sides</h3>
+      <div class="menu-item"><span class="menu-item-name">Home Fries</span><span class="menu-item-price">$3</span></div>
+      <div class="menu-item"><span class="menu-item-name">Oatmeal</span><span class="menu-item-price">$4</span></div>
+      <div class="menu-item"><span class="menu-item-name">Extra Biscuit</span><span class="menu-item-price">$1.50</span></div>
+      <div class="menu-item"><span class="menu-item-name">Extra Gravy</span><span class="menu-item-price">$1.50</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="hours-section" id="hours">
+  <div class="hours-inner">
+    <div class="hours-text reveal">
+      <h2>Come See Us</h2>
+      <p>We're open most of the week for breakfast and lunch. Late nights on select days. Always worth calling ahead if you're making a special trip — we'd hate for you to miss us.</p>
+      <p style="margin-top:1.5rem;"><strong style="color:var(--rust);">Call us:</strong> (419) 674-4455</p>
+      <p style="margin-top:0.5rem;"><strong style="color:var(--rust);">Find us:</strong> 130 S Main St, Kenton OH 43326</p>
+    </div>
+    <div class="reveal">
+      <div class="hours-table">
+        <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-closed">Closed</span></div>
+        <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">5:00 AM – 1:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">12:00 AM – 1:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">10:00 AM – 10:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">12:00 AM – 1:00 PM</span></div>
+        <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">Late Night</span></div>
+        <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-closed">Closed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <h2>We'd Love to See You</h2>
+  <p>Pull up a seat. The coffee's always on.</p>
+  <div class="contact-details">
+    <div class="contact-item">
+      <span class="contact-label">Phone</span>
+      <span class="contact-value">(419) 674-4455</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Address</span>
+      <span class="contact-value">130 S Main St, Kenton OH</span>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Email</span>
+      <span class="contact-value">dawnmmartino@icloud.com</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Demo site created by Brian Hupp Web Design &nbsp;·&nbsp; (330) 495-5264 &nbsp;·&nbsp; Not the official website of The Fillin' Station
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
